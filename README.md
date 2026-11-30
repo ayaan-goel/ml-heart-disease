@@ -38,6 +38,8 @@ The script takes about 5 minutes and writes all charts and CSV tables to `07_out
 
 Every random step uses a fixed seed (`SEED = 42`), so rerunning the script reproduces the same split, models and results.
 
+To pick different decision thresholds, change `ACCURACY_TARGET` (default 0.81) or `RECALL_TARGET` (default 0.65) at the top of `07.py`.
+
 ## Project structure
 
 ```
