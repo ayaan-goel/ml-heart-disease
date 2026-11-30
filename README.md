@@ -83,6 +83,7 @@ All 29 patients with a missing `cigsPerDay` are smokers, so they are given the s
 - Logistic Regression was selected as the simplest model within one standard error of the best cross-validated ROC-AUC (0.73). Its ROC-AUC on the test set is 0.70.
 - Ensembles add nothing over a single Logistic Regression: stacking reaches a cross-validated ROC-AUC of 0.725-0.728, and hard voting with SMOTE catches 60.5% of CHD patients at 67.5% accuracy, about the same as Logistic Regression with SMOTE.
 - Hyperparameter tuning mainly helped the weaker models: cross-validated ROC-AUC rose from 0.644 to 0.693 for SVM and from 0.655 to 0.721 for XGBoost, while Logistic Regression barely moved (0.731 to 0.733).
+- SMOTE trades accuracy for recall: for Logistic Regression it raises recall from 5.4% to 59.7% but lowers accuracy from 84.4% to 66.4%.
 
 ![Accuracy and recall for every model](07_outputs/14_model_comparison.png)
 
