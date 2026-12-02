@@ -5,6 +5,7 @@ SMOTE, model training and tuning, ensembles, PCA and the final model comparison.
 Charts and the comparison table are written to 07_outputs/.
 """
 import os
+import time
 
 import matplotlib
 matplotlib.use("Agg")
@@ -32,6 +33,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from xgboost import XGBClassifier
 
+START = time.perf_counter()
 SEED = 42
 ACCURACY_TARGET = 0.81  # threshold must keep out-of-fold accuracy here: 1 point of margin above the 80% goal
 RECALL_TARGET = 0.65    # screening threshold must catch at least this share of CHD patients
@@ -581,3 +583,4 @@ p_value = binomtest(model_only, model_only + baseline_only, 0.5).pvalue if model
 print(f"McNemar vs baseline for {best['Model']}: right only by model = {model_only}, "
       f"right only by baseline = {baseline_only}, p = {p_value:.3f}")
 print(f"\nOutputs saved in: {OUT}")
+print(f"Total run time: {(time.perf_counter() - START) / 60:.1f} minutes")
