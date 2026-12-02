@@ -93,6 +93,8 @@ All 29 patients with a missing `cigsPerDay` are smokers, so they are given the s
 
 ![Confusion matrices with and without SMOTE](07_outputs/10_confusion_matrices.png)
 
+![PCA variance retained and model score by number of components](07_outputs/12_pca_tradeoff.png)
+
 ## Key insights
 
 - CHD risk rises from 5% at ages 31-40 to 28% at ages 61-70.
